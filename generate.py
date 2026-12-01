@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Advent of Red Hat — an advent calendar of Red Hat tech tips.
 
 A dependency-free static site generator: each day in December (1-24)

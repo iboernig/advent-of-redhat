@@ -32,6 +32,7 @@ FROM registry.access.redhat.com/hi/python:${PYTHON_VERSION}
 LABEL org.opencontainers.image.title="advent-of-redhat" \
       org.opencontainers.image.description="An advent calendar of Red Hat tech tips" \
       org.opencontainers.image.version="0.1.0" \
+      org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.base.name="registry.access.redhat.com/hi/python"
 
 # Only the generated HTML crosses into the runtime image — neither the

@@ -74,6 +74,10 @@ Notes:
   PID 1 (the kernel drops unhandled signals to PID 1) but exits
   cleanly on SIGINT.
 
+## License
+
+Apache-2.0 — see [LICENSE](LICENSE).
+
 ## Notes
 
 - The unlock check runs client-side in the browser. It is a fun
