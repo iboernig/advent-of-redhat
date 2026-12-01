@@ -1,0 +1,4 @@
+.git/
+site/
+__pycache__/
+*.pyc
