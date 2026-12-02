@@ -38,7 +38,9 @@ python3 generate.py --serve    # build + serve http://localhost:8765
 
 Doors unlock on their real December date (door N unlocks on
 December N). While writing, open `http://localhost:8765/?preview`
-to see every door regardless of date.
+to see every door regardless of date — preview mode is remembered for
+the browser tab, so it carries through to the day pages too; close the
+tab to leave preview mode.
 
 ## Run it as a container
 

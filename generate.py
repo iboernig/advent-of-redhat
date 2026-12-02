@@ -185,7 +185,7 @@ HAT_SVG = (
 
 FOOTER = (
     "Unofficial and made with good cheer &mdash; not affiliated with "
-    "Red Hat, Inc. Append <code>?preview</code> to the URL to open every door early."
+    "Red Hat, Inc."
 )
 
 CSS = """
@@ -312,9 +312,24 @@ p code, li code { background: var(--panel); padding: 0.1rem 0.35rem; border-radi
 }
 """
 
-JS = """
+# Preview mode (?preview) must survive navigation from the calendar to
+# day pages and back, but links carry no query string. So the flag is
+# remembered in sessionStorage for the tab: set on first sight of the
+# query param, honored on every page until the tab closes.
+PREVIEW_JS = """function previewEnabled() {
+  var params = new URLSearchParams(location.search);
+  if (params.has("preview")) {
+    try { sessionStorage.setItem("aor-preview", "1"); } catch (err) {}
+    return true;
+  }
+  try { return sessionStorage.getItem("aor-preview") === "1"; } catch (err) {}
+  return false;
+}
+"""
+
+JS = PREVIEW_JS + """
 const DOORS = __DOORS__;
-const PREVIEW = new URLSearchParams(location.search).has("preview");
+const PREVIEW = previewEnabled();
 const toast = document.getElementById("toast");
 let toastTimer = null;
 
@@ -407,7 +422,8 @@ __SNOW__
   </div>
 </main>
 <script>
-if (!new URLSearchParams(location.search).has("preview") &&
+__PREVIEW_JS__
+if (!previewEnabled() &&
     new Date() < new Date(__YEAR__, 11, __DAY__)) {
   document.body.innerHTML =
     '<main class="article" style="text-align:center;margin-top:20vh">' +
@@ -492,6 +508,7 @@ def build() -> None:
         page = (
             DAY_TEMPLATE.replace("__CSS__", CSS)
             .replace("__SNOW__", snowflakes())
+            .replace("__PREVIEW_JS__", PREVIEW_JS)
             .replace("__DAY__", str(door.number))
             .replace("__YEAR__", str(YEAR))
             .replace("__TITLE__", html.escape(door.title))
